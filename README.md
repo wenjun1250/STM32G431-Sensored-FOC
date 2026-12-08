@@ -3,6 +3,7 @@
 [![MCU](https://img.shields.io/badge/MCU-STM32G431RBT6%20%40%20170MHz-2563EB?style=flat-square)](https://www.st.com/)
 [![Control](https://img.shields.io/badge/FOC-20kHz%20SVPWM%20%7C%203--Loop-059669?style=flat-square)](#)
 [![Host](https://img.shields.io/badge/VOFA%2B-JustFloat%201Mbps-7C3AED?style=flat-square)](#vofa-上位机配置与控制指令)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 [![Sister Repo](https://img.shields.io/badge/进阶无感篇-STM32G431--Sensorless--FOC-0891B2?style=flat-square)](https://github.com/wenjun1250/STM32G431-Sensorless-FOC)
 
 基于 **STM32G431RBT6（170 MHz Cortex-M4F + 硬件 CORDIC）** 实现的模块化**有感 FOC 三闭环控制系统**（电流力矩环 / 速度双闭环 / 位置三闭环），支持上电自动极性辨识与双向零偏对齐校准、20 kHz 波谷零矢量同步电流采样、1 Mbps VOFA+ 实时双向交互控制。
@@ -119,3 +120,11 @@ MOTOR/
 1. 使用 **Keil µVision 5**（ARM Compiler V5.06）打开 `MDK-ARM/MOTOR.uvprojx`。
 2. 编译确认 `0 Error(s), 0 Warning(s)`，使用 ST-Link / DAP-Link 下载固件。
 3. 接通 `12V` 电源（确保在 `8V ~ 30V` 保护范围内），打开 VOFA+ 选择 `JustFloat` 与 `1000000` 波特率，即可实时观测波形并发送 `M / C / S / P` 指令控制电机。
+
+---
+
+## 开源协议与免责声明
+
+- 本项目应用层核心代码（`MDK-ARM/APP/`）及原创工程文档采用 **[MIT License](LICENSE)** 开源；
+- `Drivers/` 目录下的 STMicroelectronics HAL/LL 驱动与 ARM CMSIS 保留其各自原厂开源协议；
+- **安全提示**：电机驱动涉及大电流与高速旋转部件，请务必在核对引脚、功率级参数与限流保护后再上电测试。
