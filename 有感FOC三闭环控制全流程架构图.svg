@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="6750" viewBox="0 0 1160 6750">
+  <defs>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F2942"/>
+    </linearGradient>
+    <linearGradient id="circleBoxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-3%" y="-2%" width="106%" height="104%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .font-sans  { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif; }
+    .font-mono  { font-family: 'Consolas', 'Cascadia Mono', 'Courier New', monospace; }
+    .title-main { font-size: 35px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.5px; }
+    .title-sub  { font-size: 17px; font-weight: 400; fill: #CBD5E1; }
+    .sec-title  { font-size: 22px; font-weight: 800; }
+    .sec-badge  { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+    .card-title { font-size: 18.5px; font-weight: 800; fill: #0F172A; }
+    .body       { font-size: 15.5px; fill: #1E293B; }
+    .body-muted { font-size: 14.5px; fill: #475569; }
+    .body-bold  { font-size: 15.5px; font-weight: 700; fill: #0F172A; }
+    .formula    { font-size: 15px; font-weight: 700; fill: #1E3A8A; }
+    .warn-text  { font-size: 15.5px; font-weight: 700; fill: #B91C1C; }
+  </style>
+  <rect x="0" y="0" width="1160" height="6750" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1160" height="6750" fill="url(#dotGrid)"/>
+  <rect x="24" y="24" width="1112" height="228" rx="18" fill="url(#headerGrad)" stroke="none" stroke-width="0" filter="url(#cardShadow)"/>
+  <text x="58" y="80" class="font-sans title-main" >有感电流 FOC 三闭环控制系统 · 完整工程流程蓝图</text>
+  <text x="58" y="116" class="font-sans title-sub" >通用算法级开发参考图（无特定函数绑定 · 适配笔记/文档窄幅清晰阅读）</text>
+  <rect x="58" y="142" width="245" height="38" rx="19" fill="#0284C7" stroke="none" stroke-width="1.6" />
+  <text x="180.5" y="167" class="font-sans sec-badge" text-anchor="middle">上电自检校准 · 单次 ~2.2s</text>
+  <rect x="318" y="142" width="265" height="38" rx="19" fill="#7C3AED" stroke="none" stroke-width="1.6" />
+  <text x="450.5" y="167" class="font-sans sec-badge" text-anchor="middle">采样与电流内环 · 20 kHz (50µs)</text>
+  <rect x="598" y="142" width="255" height="38" rx="19" fill="#059669" stroke="none" stroke-width="1.6" />
+  <text x="725.5" y="167" class="font-sans sec-badge" text-anchor="middle">速度 / 位置外环 · 1 kHz (1ms)</text>
+  <rect x="868" y="142" width="240" height="38" rx="19" fill="#D97706" stroke="none" stroke-width="1.6" />
+  <text x="988" y="167" class="font-sans sec-badge" text-anchor="middle">矢量圆 &amp; SVPWM · 20 kHz</text>
+  <rect x="58" y="192" width="235" height="34" rx="17" fill="#475569" stroke="none" stroke-width="1.6" />
+  <text x="175" y="214" class="font-sans sec-badge" text-anchor="middle">主循环通信 · 1 kHz 非实时</text>
+  <line x1="330" y1="209" x2="374" y2="209" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrowCyan)"/>
+  <text x="384" y="215" class="font-sans" font-size="15.5" fill="#E2E8F0">主控制流</text>
+  <line x1="480" y1="209" x2="524" y2="209" stroke="#34D399" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <text x="534" y="215" class="font-sans" font-size="15.5" fill="#E2E8F0">反馈闭环</text>
+  <line x1="630" y1="209" x2="674" y2="209" stroke="#FBBF24" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <text x="684" y="215" class="font-sans" font-size="15.5" fill="#E2E8F0">调制与限幅</text>
+  <line x1="795" y1="209" x2="839" y2="209" stroke="#F87171" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+  <text x="849" y="215" class="font-sans" font-size="15.5" fill="#FCA5A5">故障双层急停</text>
+  <rect x="24" y="278" width="1112" height="1138" rx="16" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="278" width="1112" height="54" rx="16" fill="#0284C7"/>
+  <rect x="24" y="316" width="1112" height="16" fill="#0284C7"/>
+  <text x="48" y="313" class="font-sans sec-title" fill="#FFFFFF">阶段一 · 上电初始化、静态偏置自检与 8 阶段自动对齐校准</text>
+  <text x="1112" y="312" text-anchor="end" class="font-sans sec-badge" opacity="0.92">单次执行 · 约 2.2 s</text>
+  <rect x="48" y="352" width="512" height="168" rx="12" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.8" />
+  <text x="68" y="386" class="font-sans card-title" fill="#0369A1">1. 外设初始化与功率桥安全闭锁</text>
+  <text x="68" y="418" class="font-sans body" >• 中心对齐 PWM (20 kHz)、正交编码器 4x 模式</text>
+  <text x="68" y="445" class="font-sans body" >• ADC 单端自校准 + 注入组序列完成中断 (JEOS)</text>
+  <text x="68" y="472" class="font-sans body" >• 硬件三角加速单元 + 1 Mbps 8B-FIFO 高速串口</text>
+  <text x="68" y="499" class="font-sans warn-text" >• 初始状态：半桥使能 SD1~SD4 全拉低，功率桥关断</text>
+  <line x1="560" y1="436" x2="596" y2="436" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="600" y="352" width="512" height="168" rx="12" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.8" />
+  <text x="620" y="386" class="font-sans card-title" fill="#0369A1">2. 静态相电流零偏校准（零电流态）</text>
+  <text x="620" y="418" class="font-sans body" >• 功率桥全关断，确保三相绝对无电流流过</text>
+  <text x="620" y="445" class="font-sans body" >• 阻塞连续采集 1024 组双下桥电流原始码值</text>
+  <text x="620" y="472" class="font-mono formula" >Offset_A = ΣRaw_A / 1024  (~2048)</text>
+  <text x="620" y="499" class="font-sans body" >• 彻底消除运放 1.65 V 偏置误差与温漂基线</text>
+  <path d="M 856 520 L 856 538 L 304 538 L 304 552" fill="none" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="48" y="556" width="512" height="168" rx="12" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.8" />
+  <text x="68" y="590" class="font-sans card-title" fill="#0369A1">3. 母线电压预采样与安全自检</text>
+  <text x="68" y="622" class="font-sans body" >• 阻塞预采 16 次母线电压，建立稳定滤波初值</text>
+  <text x="68" y="649" class="font-mono formula" >安全电压窗：8.0 V ≤ Udc ≤ 30.0 V</text>
+  <text x="68" y="676" class="font-sans body" >• 正常：允许进入自动校准并开启三相功率桥</text>
+  <text x="68" y="703" class="font-sans warn-text" >• 越界：锁止欠/过压故障，保持 IDLE 安全关断</text>
+  <line x1="560" y1="640" x2="596" y2="640" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="600" y="556" width="512" height="168" rx="12" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.8" />
+  <text x="620" y="590" class="font-sans card-title" fill="#0369A1">4. 节拍锁定、无冲击使能与启动对齐</text>
+  <text x="620" y="622" class="font-sans body" >• PWM 计数器清零 (CNT=0) + RCR=1 锁定波谷中断</text>
+  <text x="620" y="649" class="font-sans body" >• 先预装 50% 中点占空比防冲击，再置高 SD1~SD3</text>
+  <text x="620" y="676" class="font-sans body" >• 施加 d 轴恒定测试电压 Ud ≈ 0.80 V（避开死区）</text>
+  <text x="620" y="703" class="font-sans body-bold" fill="#0369A1">• 开启 20 kHz 节拍，锁定外部切模式指令防打断</text>
+  <line x1="580" y1="724" x2="580" y2="754" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="48" y="758" width="1064" height="636" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" stroke-dasharray="8,4"/>
+  <rect x="66" y="774" width="710" height="34" rx="8" fill="#0369A1" stroke="none" stroke-width="1.6" />
+  <text x="80" y="797" class="font-sans sec-badge" >8 阶段非阻塞自动极性辨识 + 双向零偏校准状态机（20 kHz 推进）</text>
+  <text x="1094" y="797" class="font-mono formula" text-anchor="end">θ0 = CircularAvg(θ+, θ-)</text>
+  <rect x="68" y="824" width="492" height="112" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" />
+  <text x="88" y="858" class="font-sans card-title" fill="#0369A1">S1 · 0° 初始预锁定位</text>
+  <text x="88" y="890" class="font-sans body" >施加电角度 θe = 0 与 Ud 强拖使转子吸合</text>
+  <text x="88" y="916" class="font-sans body" >记录初始机械计数，准备正向旋转极性测试</text>
+  <line x1="560" y1="880" x2="596" y2="880" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="600" y="824" width="492" height="112" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" />
+  <text x="620" y="858" class="font-sans card-title" fill="#0369A1">S2 · 正向电角度平滑扫频 (0 → 2π)</text>
+  <text x="620" y="890" class="font-sans body" >匀速递增虚拟电角度 θe 旋转 1 个完整电周期</text>
+  <text x="620" y="916" class="font-sans body" >连续累计观测编码器机械脉冲变化量 Δcnt</text>
+  <path d="M 846 936 L 846 948 L 314 948 L 314 958" fill="none" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="68" y="962" width="492" height="112" rx="12" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1.8" />
+  <text x="88" y="996" class="font-sans card-title" fill="#B45309">S3 · 自动方向极性判别 &amp; 断线自检</text>
+  <text x="88" y="1028" class="font-sans body" >Δcnt &gt; 阈值 → 正向；Δcnt &lt; -阈值 → 软件取反</text>
+  <text x="88" y="1054" class="font-sans warn-text" >|Δcnt| 过小 → 判定编码器断线/堵转 → 硬急停！</text>
+  <line x1="560" y1="1018" x2="596" y2="1018" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="600" y="962" width="492" height="112" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" />
+  <text x="620" y="996" class="font-sans card-title" fill="#0369A1">S4 · 反向回扫归零 (2π → 0)</text>
+  <text x="620" y="1028" class="font-sans body" >匀速倒回电角度 0°，落回与 S1 相同的磁极齿</text>
+  <text x="620" y="1054" class="font-sans body" >为正向逼近零位稳态采样做好机械准备</text>
+  <path d="M 846 1074 L 846 1086 L 314 1086 L 314 1096" fill="none" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="68" y="1100" width="492" height="112" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" />
+  <text x="88" y="1134" class="font-sans card-title" fill="#0369A1">S5 · 正向逼近稳态采样 (得 θ+)</text>
+  <text x="88" y="1166" class="font-sans body" >在 θe = 0 静置等待阻尼稳定，读取机械计数 θ+</text>
+  <text x="88" y="1192" class="font-mono formula" >θ+ = θ_true + ε_friction（含单侧摩擦偏差）</text>
+  <line x1="560" y1="1156" x2="596" y2="1156" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="600" y="1100" width="492" height="112" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" />
+  <text x="620" y="1134" class="font-sans card-title" fill="#0369A1">S6 &amp; S7 · 负向越过并回扫 (0→-π/2→0)</text>
+  <text x="620" y="1166" class="font-sans body" >反转至 -π/2（不跨极齿）再从负方向回逼同一 0° 齿</text>
+  <text x="620" y="1192" class="font-sans body" >使静摩擦与齿槽偏差方向与 S5 严格相反</text>
+  <path d="M 846 1212 L 846 1224 L 314 1224 L 314 1234" fill="none" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <rect x="68" y="1238" width="492" height="120" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" />
+  <text x="88" y="1272" class="font-sans card-title" fill="#0369A1">S8 · 负向采样 (θ-) 与循环均值</text>
+  <text x="88" y="1304" class="font-sans body" >静置读 θ- = θ_true - ε_friction，防跨零平均：</text>
+  <text x="88" y="1330" class="font-mono formula" >Δ = wrap(θ- - θ+); zero = (θ+ + Δ/2) &amp; (CPR-1)</text>
+  <line x1="560" y1="1298" x2="596" y2="1298" stroke="#059669" stroke-width="2.8" marker-end="url(#arrowGreen)"/>
+  <rect x="600" y="1238" width="492" height="120" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+  <text x="620" y="1272" class="font-sans card-title" fill="#047857">✓ 校准完成 · 无扰切入默认闭环</text>
+  <text x="620" y="1304" class="font-sans body" >写入精准 zero_offset、归零多圈角度并复位全部 PID</text>
+  <text x="620" y="1330" class="font-sans body-bold" fill="#047857">同步加载默认模式专属解耦增益 → 进入实时闭环</text>
+  <line x1="580" y1="1416" x2="580" y2="1442" stroke="#7C3AED" stroke-width="3.2" marker-end="url(#arrowPurple)"/>
+  <rect x="24" y="1446" width="1112" height="1138" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="1446" width="1112" height="54" rx="16" fill="#7C3AED"/>
+  <rect x="24" y="1484" width="1112" height="16" fill="#7C3AED"/>
+  <text x="48" y="1481" class="font-sans sec-title" fill="#FFFFFF">阶段二 · 20 kHz 波谷同步采样、CORDIC 复用与状态感知前端</text>
+  <text x="1112" y="1480" text-anchor="end" class="font-sans sec-badge" opacity="0.92">每 50 µs 中断同步执行</text>
+  <rect x="48" y="1520" width="1064" height="330" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.8" />
+  <text x="70" y="1554" class="font-sans card-title" fill="#5B21B6">PWM 波谷零矢量同步采样时序（中心对齐模式 1 + PWM Mode 2：CNT ≥ CCR 为高电平）</text>
+  <rect x="70" y="1574" width="540" height="254" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.4" />
+  <rect x="96" y="1586" width="56" height="228" rx="0" fill="#DCFCE7" stroke="none" stroke-width="0" opacity="0.88"/>
+  <rect x="314" y="1586" width="56" height="228" rx="0" fill="#DCFCE7" stroke="none" stroke-width="0" opacity="0.88"/>
+  <rect x="532" y="1586" width="56" height="228" rx="0" fill="#DCFCE7" stroke="none" stroke-width="0" opacity="0.88"/>
+  <rect x="210" y="1586" width="44" height="228" rx="0" fill="#F1F5F9" stroke="none" stroke-width="0" opacity="0.9"/>
+  <rect x="428" y="1586" width="44" height="228" rx="0" fill="#F1F5F9" stroke="none" stroke-width="0" opacity="0.9"/>
+  <text x="78" y="1608" class="font-mono" font-size="13" fill="#64748B">ARR</text>
+  <text x="84" y="1714" class="font-mono" font-size="13" fill="#64748B">0</text>
+  <line x1="110" y1="1604" x2="598" y2="1604" stroke="#CBD5E1" stroke-dasharray="4,3"/>
+  <line x1="110" y1="1710" x2="598" y2="1710" stroke="#94A3B8" stroke-width="1.4"/>
+  <line x1="110" y1="1654" x2="598" y2="1654" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="562" y="1648" class="font-mono" font-size="13.5" font-weight="700" fill="#B45309">CCR</text>
+  <polyline points="124,1710 232,1604 342,1710 450,1604 560,1710" fill="none" stroke="#6D28D9" stroke-width="2.8"/>
+  <circle cx="124" cy="1710" r="5.5" fill="#059669"/>
+  <circle cx="342" cy="1710" r="5.5" fill="#059669"/>
+  <circle cx="560" cy="1710" r="5.5" fill="#059669"/>
+  <text x="232" y="1598" class="font-mono" font-size="12.5" text-anchor="middle" fill="#64748B">波峰 111(全上管)</text>
+  <text x="450" y="1598" class="font-mono" font-size="12.5" text-anchor="middle" fill="#64748B">波峰 111</text>
+  <text x="76" y="1752" class="font-mono" font-size="13" font-weight="700" fill="#1E293B">PWM</text>
+  <polyline points="112,1764 176,1764 176,1732 290,1732 290,1764 394,1764 394,1732 508,1732 508,1764 594,1764" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+  <text x="342" y="1786" class="font-sans" font-size="13.5" font-weight="700" text-anchor="middle" fill="#047857">波谷 000：三下管全导通（≥ 3 µs 采样黄金窗）</text>
+  <text x="76" y="1816" class="font-mono" font-size="13" font-weight="700" fill="#DC2626">ADC</text>
+  <polyline points="112,1820 124,1820 124,1800 146,1800 146,1820 342,1820 342,1800 364,1800 364,1820 560,1820 560,1800 582,1800 582,1820" fill="none" stroke="#DC2626" stroke-width="2.4"/>
+  <text x="242" y="1816" class="font-mono" font-size="12.5" font-weight="700" text-anchor="middle" fill="#DC2626">Ts = 50 µs (20 kHz)</text>
+  <rect x="632" y="1574" width="460" height="254" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.4" />
+  <text x="650" y="1608" class="font-sans body-bold" fill="#5B21B6">中断优先级与触发链路（确定性实时内核）：</text>
+  <text x="650" y="1642" class="font-sans body" >1. 优先级排序：波谷触发 P0 &gt; FOC 运算 P1 &gt; 串口 P2</text>
+  <text x="650" y="1674" class="font-sans body" >2. 波谷更新中断 (P0) 立刻启动 ADC 注入组转换</text>
+  <text x="650" y="1706" class="font-sans body" >3. 单次同步采 4 通道：IA / IC / 母线电压 / 电位器</text>
+  <text x="650" y="1738" class="font-sans body" >4. 约 1.5 µs 后触发序列完成中断 JEOS (P1)</text>
+  <text x="650" y="1770" class="font-sans body-muted" >   （避坑：禁用单通道 JEOC，防触发 4 倍 80 kHz 中断）</text>
+  <text x="650" y="1804" class="font-sans body-bold" fill="#5B21B6">5. 在 P1 中断内完成感知、三环与 SVPWM 全流程</text>
+  <line x1="304" y1="1850" x2="304" y2="1876" stroke="#7C3AED" stroke-width="2.8" marker-end="url(#arrowPurple)"/>
+  <line x1="856" y1="1850" x2="856" y2="1876" stroke="#7C3AED" stroke-width="2.8" marker-end="url(#arrowPurple)"/>
+  <rect x="48" y="1880" width="512" height="238" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.8" />
+  <text x="68" y="1914" class="font-sans card-title" fill="#5B21B6">① 母线电压感知与防除零预处理</text>
+  <text x="68" y="1946" class="font-sans body" >• 读母线注入通道码值 → 乘分压比 → 一阶低通滤波</text>
+  <text x="68" y="1973" class="font-mono formula" >Udc_safe = max(Udc_filt, 5.0 V)</text>
+  <text x="68" y="2000" class="font-mono formula" >inv_Udc  = 1.0 / Udc_safe（预求倒数）</text>
+  <text x="68" y="2027" class="font-sans body" >• 刷新欠压 (&lt;8 V) / 过压 (&gt;30 V) 全局状态标志</text>
+  <text x="68" y="2054" class="font-sans body" >• 供电压圆限幅与 SVPWM 实时母线电压波动补偿</text>
+  <text x="68" y="2081" class="font-sans body-muted" >（杜绝中断内昂贵的浮点除法，母线波动不扰转矩）</text>
+  <rect x="600" y="1880" width="512" height="238" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.8" />
+  <text x="620" y="1914" class="font-sans card-title" fill="#5B21B6">② 正交编码器多圈位置与电角度解算</text>
+  <text x="620" y="1946" class="font-sans body" >• 单周期读 16 位硬件计数器 (0~4095) 并映射极性</text>
+  <text x="620" y="1973" class="font-sans body" >• 跨零回绕差分：Δc 超 ±CPR/2 自动 ±CPR 修正</text>
+  <text x="620" y="2000" class="font-mono formula" >total_cnt += Δc  →  θm = total·(360°/CPR)</text>
+  <text x="620" y="2027" class="font-mono formula" >θe = (((cnt-zero)·Pn) &amp; 0x0FFF)·(2π/CPR)</text>
+  <text x="620" y="2054" class="font-sans body" >• 以按位与替代取模，零分支极速输出电角度 θe</text>
+  <text x="620" y="2081" class="font-sans body-muted" >（64 位多圈累计计数，支持正负任意圈数精定位）</text>
+  <line x1="856" y1="2118" x2="856" y2="2142" stroke="#7C3AED" stroke-width="2.8" marker-end="url(#arrowPurple)"/>
+  <path d="M 600 2090 L 580 2090 L 580 2195 L 564 2195" fill="none" stroke="#7C3AED" stroke-width="2.8" marker-end="url(#arrowPurple)"/>
+  <rect x="48" y="2146" width="512" height="238" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.8" />
+  <text x="68" y="2180" class="font-sans card-title" fill="#5B21B6">③ 硬件三角加速单元（单次算、双处复用）</text>
+  <text x="68" y="2212" class="font-sans body" >• 输入电角度 θe，归一化至 [-π, +π] 转 Q1.31 定点</text>
+  <text x="68" y="2239" class="font-sans body" >• 硬件 CORDIC 6 周期一次同时输出 (cosθe, sinθe)</text>
+  <text x="68" y="2266" class="font-sans body-bold" fill="#5B21B6">⚡ 算力核心优化：同拍一次计算、两处复用</text>
+  <text x="68" y="2293" class="font-sans body" >• 复用于：前向 Park（电流）+ 后向逆 Park（电压）</text>
+  <text x="68" y="2320" class="font-sans body" >• 耗时仅 ~35 ns，比软件 sinf/cosf 快 10 倍以上</text>
+  <text x="68" y="2347" class="font-sans body-muted" >（并严格保证同一控制周期内采样角与输出角同步）</text>
+  <line x1="560" y1="2265" x2="596" y2="2265" stroke="#7C3AED" stroke-width="2.8" marker-end="url(#arrowPurple)"/>
+  <rect x="600" y="2146" width="512" height="238" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.8" />
+  <text x="620" y="2180" class="font-sans card-title" fill="#5B21B6">④ 双下桥相电流重构与 Clark / Park 变换</text>
+  <text x="620" y="2212" class="font-mono formula" >Ia=pol·(RawA-OffA)·Ki , Ic=pol·(RawC-OffC)·Ki</text>
+  <text x="620" y="2239" class="font-mono formula" >Ib = -(Ia + Ic)   （基尔霍夫平衡重构 B 相）</text>
+  <text x="620" y="2266" class="font-mono formula" >Clark(AC): Iα = Ia ,  Iβ = -(Ia + 2·Ic)/√3</text>
+  <text x="620" y="2293" class="font-mono formula" >Park: Id = Iα·cosθe + Iβ·sinθe</text>
+  <text x="620" y="2320" class="font-mono formula" >      Iq = -Iα·sinθe + Iβ·cosθe</text>
+  <text x="620" y="2347" class="font-sans body" >• Id / Iq 经一阶低通滤波 (α ≈ 0.1) 抑开关毛刺</text>
+  <line x1="856" y1="2384" x2="856" y2="2406" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+  <rect x="48" y="2410" width="1064" height="146" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2" />
+  <rect x="48" y="2410" width="270" height="146" rx="12" fill="#DC2626" stroke="none" stroke-width="1.6" />
+  <rect x="302" y="2410" width="16" height="146" rx="0" fill="#DC2626" stroke="none" stroke-width="1.6" />
+  <text x="183" y="2468" class="font-sans" font-size="19" font-weight="800" text-anchor="middle" fill="#FFFFFF">20 kHz 软件过流保护</text>
+  <text x="183" y="2498" class="font-sans" font-size="15" font-weight="700" text-anchor="middle" fill="#FEE2E2">每 50 µs 实时监测</text>
+  <text x="183" y="2526" class="font-sans" font-size="15" font-weight="800" text-anchor="middle" fill="#FEF08A">触发 →【双层硬急停】</text>
+  <text x="342" y="2448" class="font-mono warn-text" >判据：max(|Ia|, |Ib|, |Ic|) &gt; 8.0 A，且连续命中 4 拍（200 µs 消抖滤开关尖峰）</text>
+  <text x="342" y="2480" class="font-sans body" >• 正常回落则消抖计数立刻清零；确认为真实过流/短路 → 记录过流故障码并瞬间切断功率桥</text>
+  <text x="342" y="2510" class="font-sans body" >• 硬件扩展提示：若板卡采样脚不支持片内 COMP 刹车，可叠加 ADC 硬件模拟看门狗 (AWD)</text>
+  <text x="342" y="2536" class="font-sans body-muted" >  监控原始码值双向窗口，实现无需等待浮点计算的微秒级硬件中断关断</text>
+  <line x1="580" y1="2584" x2="580" y2="2610" stroke="#059669" stroke-width="3.2" marker-end="url(#arrowGreen)"/>
+  <rect x="24" y="2614" width="1112" height="1244" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="2614" width="1112" height="54" rx="16" fill="#059669"/>
+  <rect x="24" y="2652" width="1112" height="16" fill="#059669"/>
+  <text x="48" y="2649" class="font-sans sec-title" fill="#FFFFFF">阶段三 · 1 kHz 测速、超速保护与三大闭环模式路由</text>
+  <text x="1112" y="2648" text-anchor="end" class="font-sans sec-badge" opacity="0.92">每 20 拍 = 1 ms 分频执行</text>
+  <rect x="48" y="2688" width="512" height="170" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.8" />
+  <text x="68" y="2722" class="font-sans card-title" fill="#047857">1. 3 ms 滑动窗口 M 法测速（1 kHz 刷新）</text>
+  <text x="68" y="2754" class="font-mono formula" >Δcnt = total[k] - total[k-3] → ω = Δcnt·K/0.003s</text>
+  <text x="68" y="2781" class="font-sans body" >• 较 1 ms 单拍分辨率提升 3 倍 (4.88 RPM/脉冲)</text>
+  <text x="68" y="2808" class="font-sans body" >• 群延迟仅 ~1.5 ms，兼顾低速精度与高频阻尼</text>
+  <text x="68" y="2835" class="font-sans warn-text" >• 防坑：清零多圈计数时必须同步清空滑动窗缓存</text>
+  <line x1="560" y1="2773" x2="596" y2="2773" stroke="#059669" stroke-width="2.8" marker-end="url(#arrowGreen)"/>
+  <rect x="600" y="2688" width="512" height="170" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.8" />
+  <text x="620" y="2722" class="font-sans card-title" fill="#047857">2. 按模式解耦的一阶低通滤波</text>
+  <text x="620" y="2754" class="font-mono formula" >ω_filt += α · (ω_raw - ω_filt)</text>
+  <text x="620" y="2781" class="font-sans body" >• 速度模式 (α = 0.15)：滤平径向磁铁偏心 1× 转频波</text>
+  <text x="620" y="2808" class="font-sans body" >• 位置模式 (α = 0.35)：总延迟 ~3 ms，保高频相位裕度</text>
+  <text x="620" y="2835" class="font-sans body-muted" >（通过 T = 60/RPM 可 10 秒分辨磁铁偏心与 PID 震荡）</text>
+  <line x1="580" y1="2858" x2="580" y2="2878" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+  <rect x="48" y="2882" width="1064" height="92" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" />
+  <text x="70" y="2918" class="font-sans warn-text" >3. 1 kHz 硬超速保护（防失控飞车红线）：若功率桥使能 且 |speed_rpm| &gt; 3500 RPM</text>
+  <text x="70" y="2950" class="font-sans body" >• 立即置故障码【机械超速】并跳转【双层硬急停】关断功率桥；安全范围内放行进入下方三大闭环模式</text>
+  <path d="M 580 2974 L 580 2994 M 304 2994 L 856 2994" fill="none" stroke="#059669" stroke-width="2.6"/>
+  <line x1="304" y1="2994" x2="304" y2="3014" stroke="#0284C7" stroke-width="2.8" marker-end="url(#arrowCyan)"/>
+  <line x1="856" y1="2994" x2="856" y2="3014" stroke="#059669" stroke-width="2.8" marker-end="url(#arrowGreen)"/>
+  <rect x="48" y="3018" width="512" height="340" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+  <rect x="48" y="3018" width="512" height="42" rx="12" fill="#0284C7" stroke="none" stroke-width="1.6" />
+  <rect x="48" y="3046" width="512" height="14" rx="0" fill="#0284C7" stroke="none" stroke-width="1.6" />
+  <text x="304" y="3046" class="font-sans sec-badge" text-anchor="middle">模式 0 · 力矩 / 纯电流单环（直通 20 kHz 内环）</text>
+  <rect x="68" y="3076" width="472" height="70" rx="8" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3" />
+  <text x="304" y="3104" class="font-mono formula" text-anchor="middle">Id_ref = 0 A（表贴式 MTPA）</text>
+  <text x="304" y="3132" class="font-mono formula" text-anchor="middle">Iq_ref = Clamp(Target_Iq, ±5.0 A)</text>
+  <text x="68" y="3176" class="font-sans body" >• 无外环限速，空载微小力矩即可持续加速至飞车</text>
+  <text x="68" y="3204" class="font-sans body-bold" fill="#B45309">• 强制启用空载防飞车电压安全帽：</text>
+  <rect x="68" y="3218" width="472" height="50" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6" />
+  <text x="304" y="3250" class="font-mono" font-size="16" font-weight="700" text-anchor="middle" fill="#B45309">U_lim = min(2.0 V, 母线满内切圆)</text>
+  <text x="68" y="3298" class="font-sans body" >• 适用场景：力矩输出、堵转测力、内环动态辨识</text>
+  <text x="68" y="3326" class="font-sans body-muted" >• 实测特性：稳态误差 &lt; 5 mA，空载封顶 ~560 RPM</text>
+  <rect x="600" y="3018" width="512" height="340" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+  <rect x="600" y="3018" width="512" height="42" rx="12" fill="#059669" stroke="none" stroke-width="1.6" />
+  <rect x="600" y="3046" width="512" height="14" rx="0" fill="#059669" stroke="none" stroke-width="1.6" />
+  <text x="856" y="3046" class="font-sans sec-badge" text-anchor="middle">模式 1 · 速度 - 电流双闭环 (1 kHz → 20 kHz)</text>
+  <rect x="620" y="3076" width="472" height="64" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3" />
+  <text x="634" y="3102" class="font-sans body-bold" fill="#047857">① 转速限幅 (±2500 RPM) + 一阶斜坡规划</text>
+  <text x="634" y="3128" class="font-sans body-muted" >斜率 1500 RPM/s 平缓加减速，杜绝阶跃电流冲击</text>
+  <rect x="620" y="3154" width="472" height="92" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" />
+  <text x="634" y="3180" class="font-sans body-bold" >② 速度环抗积分饱和 PI 控制器</text>
+  <text x="634" y="3206" class="font-mono formula" >Iq_cmd = Kp·e_v + Ki·∫e_v dt（限幅 ±3.0 A）</text>
+  <text x="634" y="3232" class="font-sans body-muted" >保留积分消除恒速带载静差，切入时斜坡从当前转速起步</text>
+  <rect x="620" y="3262" width="472" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6" />
+  <text x="856" y="3290" class="font-sans body-bold" text-anchor="middle" fill="#B45309">③ 电压矢量圆策略：放开至母线满内切圆</text>
+  <text x="856" y="3320" class="font-mono" font-size="15.5" font-weight="700" text-anchor="middle" fill="#B45309">U_lim = Udc / √3 · 0.94  (≈ 6.77 V @ 12.5 V)</text>
+  <rect x="48" y="3384" width="1064" height="446" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="2.2" />
+  <rect x="48" y="3384" width="1064" height="44" rx="12" fill="#047857" stroke="none" stroke-width="1.6" />
+  <rect x="48" y="3414" width="1064" height="14" rx="0" fill="#047857" stroke="none" stroke-width="1.6" />
+  <text x="580" y="3414" class="font-sans sec-badge" text-anchor="middle">模式 2 · 位置 - 速度 - 电流三闭环（抗粘滑震荡与齿槽山顶锁位精控架构）</text>
+  <text x="68" y="3458" class="font-sans body-bold" fill="#047857">① 位置外环三区间非线性策略（输入位置误差 eθ = θ_ref - θ_m）：</text>
+  <rect x="68" y="3472" width="626" height="96" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.5" />
+  <text x="84" y="3500" class="font-sans body-bold" fill="#1D4ED8">A. 大误差移行区（|eθ| &gt; 10°）· 积分分离防超调</text>
+  <text x="84" y="3528" class="font-sans body" >• 清零并屏蔽位置积分 (Ki = 0, I_term = 0)，杜绝大阶跃积分饱和</text>
+  <text x="84" y="3554" class="font-sans body" >• 纯高刚度比例全速逼近目标，输出移行限速 ±600 RPM</text>
+  <rect x="68" y="3580" width="626" height="124" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8" />
+  <text x="84" y="3608" class="font-sans body-bold" fill="#B45309">B. 精定位区（0.15° &lt; |eθ| ≤ 10°）· 积分消差 + 过零泄放</text>
+  <text x="84" y="3636" class="font-sans body" >• 开启受限幅微小积分 (限幅 ±35 RPM)，平稳克服永磁齿槽阻力</text>
+  <text x="84" y="3664" class="font-mono warn-text" >若 eθ · I_term &lt; 0（误差过零变号）：每拍 I_term *= 0.85</text>
+  <text x="84" y="3690" class="font-sans body" >• 约 15 ms 泄光反向冲劲，彻底根治“齿槽山顶方波跳坑”震荡</text>
+  <rect x="68" y="3716" width="626" height="96" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" />
+  <text x="84" y="3744" class="font-sans body-bold" fill="#047857">C. 死区稳态锁位（|eθ| ≤ 0.15°，约 ±1.7 编码器脉冲）</text>
+  <text x="84" y="3772" class="font-sans body" >• 比例项归零、冻结累加，但【保留当前 I_term 输出】</text>
+  <text x="84" y="3798" class="font-sans body" >• 以微弱恒定电流静静抵消齿槽斜坡吸力，零抖动死锁目标角</text>
+  <line x1="694" y1="3636" x2="726" y2="3636" stroke="#047857" stroke-width="2.8" marker-end="url(#arrowGreen)"/>
+  <rect x="730" y="3446" width="362" height="366" rx="10" fill="#F8FAFC" stroke="#059669" stroke-width="1.8" />
+  <text x="748" y="3476" class="font-sans card-title" fill="#047857">② 位置模式专属速度中环</text>
+  <rect x="746" y="3492" width="330" height="72" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" />
+  <text x="911" y="3520" class="font-sans warn-text" text-anchor="middle">强制关闭速度环积分</text>
+  <text x="911" y="3548" class="font-mono warn-text" text-anchor="middle">Ki_spd = 0（消除双积分滞后）</text>
+  <text x="748" y="3594" class="font-sans body-bold" >关键整定原则：</text>
+  <text x="748" y="3622" class="font-sans body" >• 纯 P 速度阻尼保持在安全区</text>
+  <text x="748" y="3648" class="font-sans body-muted" >  （避开轻惯量 36 Hz 延迟自激）</text>
+  <text x="748" y="3676" class="font-sans body" >• 靠提高外环 Kp_pos 提升刚度</text>
+  <text x="748" y="3702" class="font-sans body-muted" >  （≥ 0.18 A/deg 按住齿槽山顶）</text>
+  <rect x="746" y="3722" width="330" height="74" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="911" y="3750" class="font-sans body-bold" text-anchor="middle" fill="#B45309">输出 Iq_ref (限幅 ±3.0 A)</text>
+  <text x="911" y="3780" class="font-mono" font-size="14.5" font-weight="700" text-anchor="middle" fill="#B45309">放开母线完整内切圆 (~6.77 V)</text>
+  <line x1="580" y1="3858" x2="580" y2="3884" stroke="#D97706" stroke-width="3.2" marker-end="url(#arrowAmber)"/>
+  <rect x="24" y="3888" width="1112" height="1656" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="3888" width="1112" height="54" rx="16" fill="#D97706"/>
+  <rect x="24" y="3926" width="1112" height="16" fill="#D97706"/>
+  <text x="48" y="3923" class="font-sans sec-title" fill="#FFFFFF">阶段四 · 20 kHz 电流内环、动态电压矢量圆限幅与七段式 SVPWM</text>
+  <text x="1112" y="3922" text-anchor="end" class="font-sans sec-badge" opacity="0.92">每 50 µs 功率输出闭环</text>
+  <rect x="48" y="3962" width="1064" height="264" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2" />
+  <text x="70" y="3996" class="font-sans card-title" fill="#B45309">1. d/q 轴电流内环 PI 调节 + 可选交叉解耦与反电势前馈（20 kHz）</text>
+  <rect x="70" y="4014" width="500" height="192" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="86" y="4042" class="font-sans body-bold" >条件抗积分饱和 PI（动态同步限幅）：</text>
+  <text x="86" y="4072" class="font-mono formula" >e_d = Id_ref(0) - Id_filt ,  e_q = Iq_ref - Iq_filt</text>
+  <text x="86" y="4102" class="font-sans body" >• 实时将输出与积分限幅同步至 [-U_lim, +U_lim]</text>
+  <text x="86" y="4130" class="font-sans body" >• 输出顶限且误差同号时冻结积分；误差反号立即退饱和</text>
+  <text x="86" y="4158" class="font-sans body-muted" >• 物理选参准则：Kp ≈ ωc·Ls，Ki ≈ ωc·Rs</text>
+  <text x="86" y="4186" class="font-sans body-muted" >  （电阻与电感决定内环带宽与阻尼）</text>
+  <rect x="592" y="4014" width="498" height="192" rx="8" fill="#FFFDF5" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="608" y="4042" class="font-sans body-bold" fill="#B45309">可选前馈解耦项（高速动态工况开关）：</text>
+  <text x="608" y="4074" class="font-mono formula" >Ud_ff = -ωe · Ls · Iq_filt</text>
+  <text x="608" y="4102" class="font-mono formula" >Uq_ff = +ωe · (Ls · Id_filt + ψf)</text>
+  <text x="608" y="4132" class="font-sans body" >• 抵消高速旋转交叉耦合电动势与永磁反电动势</text>
+  <rect x="608" y="4150" width="466" height="42" rx="6" fill="#FEF3C7" stroke="none" stroke-width="1.6" />
+  <text x="841" y="4177" class="font-mono" font-size="15.5" font-weight="700" text-anchor="middle" fill="#92400E">输出原始目标电压矢量：(Ud_raw, Uq_raw) ▼</text>
+  <line x1="580" y1="4226" x2="580" y2="4254" stroke="#D97706" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <rect x="48" y="4258" width="1064" height="928" rx="14" fill="url(#circleBoxGrad)" stroke="#F59E0B" stroke-width="2.6" />
+  <rect x="48" y="4258" width="1064" height="46" rx="14" fill="#F59E0B" stroke="none" stroke-width="1.6" />
+  <rect x="48" y="4290" width="1064" height="14" rx="0" fill="#F59E0B" stroke="none" stroke-width="1.6" />
+  <text x="70" y="4289" class="font-sans" font-size="19" font-weight="800" fill="#FFFFFF">★ 2. 核心关键环节：动态电压矢量圆限幅（六边形边界 · 双模式内切圆 · 保相角缩放）</text>
+  <rect x="70" y="4320" width="1020" height="424" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.6" />
+  <text x="90" y="4352" class="font-sans body-bold" fill="#92400E">空间电压矢量平面几何示意（α-β / d-q 平面）</text>
+  <line x1="137" y1="4544" x2="612" y2="4544" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="372" y1="4728" x2="372" y2="4364" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <text x="582" y="4568" class="font-mono" font-size="14.5" font-weight="700" fill="#475569">α / d</text>
+  <text x="384" y="4378" class="font-mono" font-size="14.5" font-weight="700" fill="#475569">β / q</text>
+  <polygon points="546,4544 459,4393 285,4393 198,4544 285,4695 459,4695" fill="#FEF2F2" fill-opacity="0.6" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="7,4"/>
+  <g stroke="#CBD5E1" stroke-width="1.3">
+    <line x1="372" y1="4544" x2="546" y2="4544"/>
+    <line x1="372" y1="4544" x2="459" y2="4393"/>
+    <line x1="372" y1="4544" x2="285" y2="4393"/>
+    <line x1="372" y1="4544" x2="198" y2="4544"/>
+    <line x1="372" y1="4544" x2="285" y2="4695"/>
+    <line x1="372" y1="4544" x2="459" y2="4695"/>
+  </g>
+  <text x="554" y="4538" class="font-mono" font-size="13.5" font-weight="700" fill="#B91C1C">V1(100)</text>
+  <text x="464" y="4388" class="font-mono" font-size="13.5" font-weight="700" fill="#B91C1C">V2(110)</text>
+  <text x="218" y="4388" class="font-mono" font-size="13.5" font-weight="700" fill="#B91C1C">V3(010)</text>
+  <text x="128" y="4538" class="font-mono" font-size="13.5" font-weight="700" fill="#B91C1C">V4(011)</text>
+  <text x="218" y="4714" class="font-mono" font-size="13.5" font-weight="700" fill="#B91C1C">V5(001)</text>
+  <text x="464" y="4714" class="font-mono" font-size="13.5" font-weight="700" fill="#B91C1C">V6(101)</text>
+  <circle cx="372" cy="4544" r="151" fill="#ECFDF5" fill-opacity="0.5" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="372" cy="4544" r="142" fill="#ECFDF5" fill-opacity="0.78" stroke="#059669" stroke-width="2.8"/>
+  <circle cx="372" cy="4544" r="54" fill="#E0F2FE" fill-opacity="0.9" stroke="#0284C7" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <line x1="372" y1="4544" x2="522" y2="4427" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/>
+  <line x1="372" y1="4544" x2="481" y2="4459" stroke="#1D4ED8" stroke-width="3.6" marker-end="url(#arrowBlue)"/>
+  <circle cx="522" cy="4427" r="4.5" fill="#DC2626"/>
+  <circle cx="484" cy="4457" r="5" fill="#1D4ED8"/>
+  <text x="372" y="4566" class="font-sans" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0369A1">模式0 安全圆</text>
+  <text x="372" y="4585" class="font-mono" font-size="13" font-weight="700" text-anchor="middle" fill="#0369A1">2.0 V</text>
+  <rect x="685" y="4364" width="385" height="356" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.4" />
+  <text x="703" y="4396" class="font-sans card-title" fill="#0F172A">几何图关键区域解读：</text>
+  <rect x="703" y="4416" width="18" height="18" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" />
+  <text x="731" y="4431" class="font-sans body-bold" fill="#B91C1C">红虚线六边形：逆变桥物理极限 (2/3·Udc)</text>
+  <text x="731" y="4456" class="font-sans body-muted" >六个角区进入过调制，相电流严重削顶畸变</text>
+  <rect x="703" y="4478" width="18" height="18" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="2.4" />
+  <text x="731" y="4493" class="font-sans body-bold" fill="#047857">绿实线内切圆：模式 1/2 满线性圆</text>
+  <text x="731" y="4518" class="font-mono formula" >半径 = Udc/√3 · 0.94 (≈ 6.77 V @ 12.5 V)</text>
+  <rect x="703" y="4540" width="18" height="18" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+  <text x="731" y="4555" class="font-sans body-bold" fill="#0369A1">蓝虚线小圆：模式 0 空载防飞车安全帽</text>
+  <text x="731" y="4580" class="font-sans body-muted" >固定 2.0 V 封顶，空载无外环绝不失控飞车</text>
+  <rect x="703" y="4602" width="18" height="18" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" />
+  <text x="731" y="4617" class="font-sans body-bold" fill="#1D4ED8">红虚→蓝实矢量：同相角等比缩放</text>
+  <text x="731" y="4642" class="font-sans body-muted" >严格保持相角不变，杜绝方形限幅破坏解耦</text>
+  <text x="703" y="4688" class="font-sans warn-text" >★ 缩放后必须同步回写 PID 输出值，联动抗饱和！</text>
+  <rect x="70" y="4760" width="1020" height="128" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.8" />
+  <text x="90" y="4794" class="font-sans card-title" fill="#B45309">A. 动态半径切换准则（兼顾空载安全与满速性能）</text>
+  <text x="90" y="4826" class="font-mono formula" >模式 0 (力矩环): U_lim = min( U_safe(2.0V),  Udc_safe / √3 · 0.94 )</text>
+  <text x="90" y="4856" class="font-mono formula" >模式 1/2 (速/位): U_lim = Udc_safe / √3 · 0.94  （外环控速，释放 100% 线性利用率）</text>
+  <rect x="70" y="4902" width="1020" height="136" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.8" />
+  <text x="90" y="4936" class="font-sans card-title" fill="#B45309">B. 保相角圆形等比缩放（vs 方形分别限幅的致命缺陷）</text>
+  <text x="90" y="4968" class="font-mono formula" >若 Ud² + Uq² &gt; U_lim²  →  k = U_lim / √(Ud² + Uq²)  →  Ud ← k·Ud ,  Uq ← k·Uq</text>
+  <text x="90" y="4998" class="font-sans body" >• 方形分别限幅对角线可达 √2·U_lim 冲破六边形且扭曲相角；圆形等比缩放严格保相位与 Id=0 解耦</text>
+  <rect x="70" y="5052" width="1020" height="132" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.8" />
+  <text x="90" y="5086" class="font-sans card-title" fill="#B45309">C. 最大调制比 M_max = 0.94 的硬件物理意义（下桥采样的生命线）</text>
+  <text x="90" y="5118" class="font-mono formula" >谷底零矢量最小宽度：T_zero_min = (1 - 0.94) × 50 µs = 3.0 µs（覆盖死区 0.6µs + ADC 1.5µs）</text>
+  <text x="90" y="5148" class="font-sans body" >• 若设 M_max = 1.0，高占空比时下管导通窗消失，导致相电流采样完全失真甚至失控爆管</text>
+  <line x1="304" y1="5186" x2="304" y2="5210" stroke="#D97706" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <rect x="48" y="5214" width="512" height="310" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.8" />
+  <text x="68" y="5248" class="font-sans card-title" fill="#B45309">3. 逆 Park 变换（复用同拍 CORDIC）</text>
+  <text x="68" y="5280" class="font-sans body" >输入经【动态电压矢量圆】保相角缩放后的 (Ud, Uq)</text>
+  <text x="68" y="5310" class="font-mono formula" >Uα = Ud·cosθe - Uq·sinθe</text>
+  <text x="68" y="5340" class="font-mono formula" >Uβ = Ud·sinθe + Uq·cosθe</text>
+  <text x="68" y="5370" class="font-sans body" >• 直接复用阶段二已算好的 (sinθe, cosθe)</text>
+  <text x="68" y="5400" class="font-sans body" >• 零额外三角函数算力开销，两相静止系电压合成</text>
+  <text x="68" y="5430" class="font-sans body" >• 严格保证与采样电流同角度基准，相位零偏差</text>
+  <text x="68" y="5460" class="font-sans body-muted" >（下一步送入七段式空间矢量调制 SVPWM）</text>
+  <line x1="560" y1="5369" x2="596" y2="5369" stroke="#D97706" stroke-width="3" marker-end="url(#arrowAmber)"/>
+  <rect x="600" y="5214" width="512" height="310" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2" />
+  <text x="620" y="5248" class="font-sans card-title" fill="#B45309">4. 七段式 SVPWM 调制与三相逆变桥输出</text>
+  <text x="620" y="5280" class="font-sans body" >① 扇区判别 (1~6) 与相邻矢量作用时间 (T1, T2)</text>
+  <text x="620" y="5308" class="font-mono formula" >X,Y,Z = (√3·Ts · inv_Udc)·U_proj (零浮点除法)</text>
+  <text x="620" y="5338" class="font-sans body" >② 过调制兜底归一化：T1+T2 &gt; Tmax 时等比压缩</text>
+  <text x="620" y="5366" class="font-sans body" >③ 七段对称分配：000 居中波谷、111 居中波峰</text>
+  <text x="620" y="5394" class="font-sans body" >④ 预装载写入三相比较寄存器 CCR1~CCR3</text>
+  <rect x="618" y="5412" width="476" height="96" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+  <text x="632" y="5440" class="font-sans body-bold" fill="#047857">⚡ 驱动半桥 + 硬件死区 → 永磁电机 (PMSM)</text>
+  <text x="632" y="5468" class="font-sans body" >输出马鞍波电压与正弦相电流 → 驱动转子精控旋转</text>
+  <text x="632" y="5494" class="font-sans body-muted" >下一拍 50 µs 波谷再次采回电流与角度 → 完整闭环</text>
+  <line x1="580" y1="5544" x2="580" y2="5570" stroke="#475569" stroke-width="3.2" marker-end="url(#arrowSlate)"/>
+  <rect x="24" y="5574" width="1112" height="1130" rx="16" fill="#F1F5F9" stroke="#334155" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="24" y="5574" width="1112" height="54" rx="16" fill="#334155"/>
+  <rect x="24" y="5612" width="1112" height="16" fill="#334155"/>
+  <text x="48" y="5609" class="font-sans sec-title" fill="#FFFFFF">阶段五 · 非实时主循环调度、双向通信、无扰切换与双层急停</text>
+  <text x="1112" y="5608" text-anchor="end" class="font-sans sec-badge" opacity="0.92">解耦耗时逻辑 · 零干扰 20 kHz 内核</text>
+  <rect x="48" y="5648" width="1064" height="310" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" />
+  <rect x="48" y="5648" width="1064" height="42" rx="12" fill="#475569" stroke="none" stroke-width="1.6" />
+  <rect x="48" y="5676" width="1064" height="14" rx="0" fill="#475569" stroke="none" stroke-width="1.6" />
+  <text x="70" y="5676" class="font-sans sec-badge" >1. 上位机双向高速通信（1 Mbps 零误差 + 8 字节硬件 FIFO + 自适应 6 通道遥测）</text>
+  <rect x="68" y="5706" width="504" height="234" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="84" y="5734" class="font-sans body-bold" >下行指令接收（低优先级 P2 中断 + 环形缓冲）：</text>
+  <text x="84" y="5764" class="font-sans body" >• 波特率统一 1,000,000 bps（双端 0.00% 误差，</text>
+  <text x="84" y="5790" class="font-sans body-muted" >  避开 1,152,000 bps 下 CH340 +4.17% 乱码）</text>
+  <text x="84" y="5818" class="font-sans body" >• 开启 8 字节硬件 RX/TX FIFO（缓冲窗 80 µs 抗抢占）</text>
+  <text x="84" y="5846" class="font-sans body" >• 遇 ORE/FE/NE 错帧自动丢弃，杜绝误改目标值</text>
+  <rect x="84" y="5864" width="472" height="62" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
+  <text x="98" y="5890" class="font-mono formula" >M=0/1/2/其他 → 切电流 / 速度 / 位置 / 急停</text>
+  <text x="98" y="5914" class="font-mono formula" >C=&lt;A&gt; | S=&lt;RPM&gt; | P=&lt;deg&gt; → 实时改目标</text>
+  <rect x="592" y="5706" width="500" height="234" rx="8" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.4" />
+  <text x="608" y="5734" class="font-sans body-bold" fill="#0369A1">上行 1 kHz 模式自适应 6 通道浮点流：</text>
+  <text x="608" y="5764" class="font-mono formula" >Ch0 (目标)：自动映射 Iq_ref / n_ramp / θ_ref</text>
+  <text x="608" y="5794" class="font-mono formula" >Ch1 (反馈)：自动映射 Iq_filt / n_filt / θ_m</text>
+  <text x="608" y="5824" class="font-mono formula" >Ch2~4：Ua, Ub, Uc = duty·Udc (三相马鞍波)</text>
+  <text x="608" y="5854" class="font-mono formula" >Ch5：实时电压矢量圆上限 U_lim (2.0V/~6.77V)</text>
+  <text x="608" y="5890" class="font-sans body" >• 切模式无需重绑上位机曲线，前两通道恒为追踪对比</text>
+  <text x="608" y="5918" class="font-sans body-muted" >• 配合统计计数 (中断/字节/错帧/成功) 快速排障</text>
+  <rect x="48" y="5980" width="1064" height="338" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" />
+  <rect x="48" y="5980" width="1064" height="42" rx="12" fill="#0F766E" stroke="none" stroke-width="1.6" />
+  <rect x="48" y="6008" width="1064" height="14" rx="0" fill="#0F766E" stroke="none" stroke-width="1.6" />
+  <text x="70" y="6008" class="font-sans sec-badge" >2. 安全无扰模式切换状态机（防冲击 · 防多圈倒带 · 防误清零）</text>
+  <rect x="68" y="6036" width="1024" height="64" rx="8" fill="#FEFCE8" stroke="#FDE047" stroke-width="1.4" />
+  <text x="84" y="6062" class="font-sans body-bold" fill="#854D0E">前置安全门卫：校准期忽略切换；欠/过压拒绝并急停；已在目标模式且桥已开直接返回（防重复 M=2 误清零）</text>
+  <text x="84" y="6088" class="font-sans body-muted" >通过校验后按目标模式加载专属解耦增益、滤波系数与电压矢量圆半径，再无冲击接管闭环：</text>
+  <rect x="68" y="6112" width="504" height="86" rx="8" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3" />
+  <text x="84" y="6140" class="font-sans body-bold" fill="#0369A1">切入模式 0（纯电流环）</text>
+  <text x="84" y="6168" class="font-sans body" >• 复位 Id/Iq 积分，恢复 2.0 V 防飞车安全电压帽</text>
+  <text x="84" y="6190" class="font-sans body-muted" >• 若处于待机关断态，安全使能三相半桥</text>
+  <rect x="592" y="6112" width="500" height="86" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3" />
+  <text x="608" y="6140" class="font-sans body-bold" fill="#047857">切入模式 1（速度双闭环）</text>
+  <text x="608" y="6168" class="font-sans body" >• 恢复速度 PI (Ki&gt;0) + α=0.15，放开满电压圆</text>
+  <text x="608" y="6190" class="font-sans body-bold" fill="#047857">• 令斜坡起点 = 当前实时转速，实现高速切入零急刹</text>
+  <rect x="68" y="6210" width="1024" height="92" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.4" />
+  <text x="84" y="6238" class="font-sans body-bold" fill="#5B21B6">切入模式 2（位置三闭环）· 关键防狂转保护：</text>
+  <text x="84" y="6266" class="font-sans body" >• 加载位置专属解耦增益 (Ki_spd=0, 高 Kp_pos) + α=0.35 滤波，放开母线满电压圆</text>
+  <text x="84" y="6292" class="font-sans body-bold" fill="#5B21B6">• 清零多圈总脉冲、同步清空 3 ms 测速滑动窗并令 θ_ref = 0°（防高速跑几十圈后瞬间狂转倒带）</text>
+  <rect x="48" y="6340" width="1064" height="342" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.4" />
+  <rect x="48" y="6340" width="1064" height="44" rx="12" fill="#DC2626" stroke="none" stroke-width="1.6" />
+  <rect x="48" y="6370" width="1064" height="14" rx="0" fill="#DC2626" stroke="none" stroke-width="1.6" />
+  <text x="70" y="6370" class="font-sans sec-badge" >3. 全局故障监控与双层硬急停保护（ISR 安全 · 最高硬件安全兜底）</text>
+  <rect x="68" y="6400" width="468" height="262" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5" />
+  <text x="84" y="6430" class="font-sans card-title" fill="#991B1B">五大异步 / 同步故障触发源：</text>
+  <text x="84" y="6466" class="font-sans body" >① 母线欠压 (&lt;8 V) / 过压 (&gt;30 V)（1 kHz 主循环）</text>
+  <text x="84" y="6500" class="font-sans body" >② 三相软件过流 (&gt;8.0 A × 4 拍)（20 kHz ISR）</text>
+  <text x="84" y="6534" class="font-sans body" >③ 机械硬超速 (|n| &gt; 3500 RPM)（1 kHz ISR）</text>
+  <text x="84" y="6568" class="font-sans body" >④ 开机校准失败（编码器断线或机械堵转）</text>
+  <text x="84" y="6602" class="font-sans body" >⑤ 上位机急停指令（M 非 0/1/2 或人工急停）</text>
+  <text x="84" y="6640" class="font-sans warn-text" >任一条件命中 → 锁存故障码并无条件执行右侧双层关断</text>
+  <line x1="536" y1="6530" x2="568" y2="6530" stroke="#DC2626" stroke-width="3.2" marker-end="url(#arrowRed)"/>
+  <rect x="572" y="6400" width="520" height="124" rx="8" fill="#DC2626" stroke="none" stroke-width="1.6" />
+  <text x="590" y="6430" class="font-sans" font-size="18" font-weight="800" fill="#FFFFFF">Layer 1 · 硬件功率级彻底高阻脱机</text>
+  <text x="590" y="6460" class="font-sans" font-size="15.5" fill="#FEE2E2">• 立即拉低全部半桥驱动使能脚 SD1 ~ SD4</text>
+  <text x="590" y="6486" class="font-sans" font-size="15" font-weight="700" fill="#FEF08A">• 关键警示：对单 PWM + SD# 驱动芯片 (如 EG2104)，</text>
+  <text x="590" y="6510" class="font-sans" font-size="15" font-weight="700" fill="#FEF08A">  仅拉低 PWM 会令下管全通短路制动，必须拉低 SD#！</text>
+  <rect x="572" y="6538" width="520" height="124" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8" />
+  <text x="590" y="6568" class="font-sans card-title" fill="#991B1B">Layer 2 · 控制级彻底清零与安全待机</text>
+  <text x="590" y="6598" class="font-sans body" >• 禁用 PWM 主输出 (MOE = 0)，回置 50% 中点占空比</text>
+  <text x="590" y="6624" class="font-sans body" >• 复位全部 4 路 PID 积分与斜坡，置 U_lim = 0 V</text>
+  <text x="590" y="6650" class="font-sans body" >• 切入 IDLE（保留 20 kHz 节拍监测，故障解除可恢复）</text>
+  <text x="580" y="6732" class="font-sans" font-size="14" text-anchor="middle" fill="#64748B">有感电流 FOC 三闭环控制通用工程流程蓝图 · 窄幅高清大字纵向版 (1160 × 6750 SVG / 2320 × 13500 HD PNG) · 无具体函数名绑定</text>
+</svg>
